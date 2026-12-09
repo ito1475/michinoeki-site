@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+html, body, #root {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* 1文字ずつゆっくり浮かび上がるアニメーション */
+@keyframes fadeInChar {
+  0% {
+    opacity: 0;
+    
+  }
+  100% {
+    opacity: 1;
+    
+  }
+}
+
+.animate-char {
+  display: inline-block;
+  opacity: 0;
+  animation: fadeInChar 1.0s ease-out forwards;
+}
+
+/* 10秒かけてゆっくりズーム＆少し上へ移動する動画風アニメーション */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translateY(0%);
+  }
+  100% {
+    transform: scale(1.18) translateY(-2%);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 10s ease-out forwards;
+}
+
+/* 湖の輪郭に沿ってハート線が描かれるアニメーション */
+@keyframes drawHeartLine {
+  0% {
+    stroke-dashoffset: 1000;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.animate-heart-draw {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: drawHeartLine 2.2s ease-in-out forwards;
+}

@@ -26,17 +26,13 @@ html, body, #root {
 }
 
 /* 10秒かけてゆっくりズーム＆少し上へ移動する動画風アニメーション */
-@keyframes kenBurnsSlow {
-  0% {
-    transform: scale(1) translateY(0%);
-  }
-  100% {
-    transform: scale(1.18) translateY(-2%);
-  }
+@keyframes ken-burns {
+  from { transform: scale(1); }
+  to { transform: scale(1.1); }
 }
 
 .animate-ken-burns {
-  animation: kenBurnsSlow 10s ease-out forwards;
+  animation: ken-burns 10s ease-out forwards;
 }
 
 /* 湖の輪郭に沿ってハート線が描かれるアニメーション */

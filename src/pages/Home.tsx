@@ -108,84 +108,98 @@ const Home = () => {
     setCurrentSlide((prev) => (prev + 1) % SLIDE_IMAGES.length);
   };
 
-  const activeSlide = SLIDE_IMAGES[currentSlide];
 
   return (
     <div>
       {/* ヘッダー直下のメイン10秒動画風スライダー */}
-      <section className="relative w-full h-[550px] md:h-[750px] overflow-hidden bg-sky-900">
-        {/* 背景用ぼかし画像 */}
-        <img
-          key={`bg-${activeSlide.url}-${currentSlide}`}
-          src={activeSlide.url}
-          alt=""
-          aria-hidden="true"
-          className={`absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-80 transition-[filter] duration-1000 ${
-            isMotionEnded ? 'grayscale brightness-75' : 'grayscale-0 brightness-95'
-          }`}
-        />
+      <section className="relative w-full h-[550px] md:h-[750px] overflow-hidden bg-black">
 
-        {/* メイン用画像（1枚目の気球は全体像が切れないように表示し、2・3枚目は横いっぱいに表示） */}
-        <img
-          key={`main-${activeSlide.url}-${currentSlide}`}
-          src={activeSlide.url}
-          alt={activeSlide.alt}
-          className={`relative z-0 w-full h-full ${
-            currentSlide === 0 ? 'object-contain' : 'object-cover object-center'
-          } animate-ken-burns transition-[filter] duration-1000 ${
-            isMotionEnded ? 'grayscale brightness-75' : 'grayscale-0 brightness-100'
-          }`}
-        />
+        {SLIDE_IMAGES.map((slide, index) => {
+          const isActive = index === currentSlide;
+          const isHeartSlide = index === 2;
+          const showCaption = isActive && isMotionEnded;
 
-        {/* 10秒終了後（モノクロ化後）に文字とハートマークをオーバーラップ表示 */}
-        {isMotionEnded && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 pointer-events-none z-10">
-            {/* 3枚目（谷中湖のスライド）のときだけ、湖に沿ってハートマークの線を一筆書きアニメーション */}
-            {currentSlide === 2 && (
-              <svg
-                viewBox="0 0 400 320"
-                className="absolute w-[340px] sm:w-[540px] md:w-[700px] h-auto -rotate-12 opacity-90 drop-shadow-[0_0_15px_rgba(244,63,94,0.85)]"
-                fill="none"
-              >
-                <path
-                  d="M 200 285 C 120 225, 35 165, 35 100 C 35 50, 75 25, 120 25 C 155 25, 185 45, 200 75 C 215 45, 245 25, 280 25 C 325 25, 365 50, 365 100 C 365 165, 280 225, 200 285 Z"
-                  stroke="#fb7185"
-                  strokeWidth="4.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="animate-heart-draw"
-                  style={{
-                    animationDelay: `${activeSlide.title.length * 0.28 + 0.3}s`,
-                  }}
-                />
-              </svg>
-            )}
-
-            <h1
-              className="relative z-10 text-3xl sm:text-5xl md:text-6xl font-bold text-white tracking-wider drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]"
-              style={{ fontFamily: "'Shippori Mincho', serif" }}
+          return (
+            <div
+              key={slide.url}
+              aria-hidden={!isActive}
+              className={`absolute inset-0 w-full h-full ${
+                isActive
+                  ? 'opacity-100 z-10 transition-opacity duration-[1500ms] ease-in-out'
+                  : 'opacity-0 z-0 pointer-events-none'
+              }`}
             >
-              {activeSlide.title.split('').map((char, charIndex) => (
-                <span
-                  key={charIndex}
-                  className="animate-char"
-                  style={{ animationDelay: `${charIndex * 0.28}s` }}
-                >
-                  {char === ' ' ? '\u00A0' : char}
-                </span>
-              ))}
-            </h1>
+              <img
+                src={slide.url}
+                alt={slide.alt}
+                loading={index === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+                className={`relative z-0 w-full h-full will-change-transform ${
+                  index === 0 ? 'object-contain' : 'object-cover object-center'
+                } ${isActive ? 'animate-ken-burns' : ''} ${
+                  showCaption ? 'grayscale' : ''
+                }`}
+              />
 
-            <p
-              className="relative z-10 mt-4 text-base sm:text-xl md:text-2xl font-bold text-white/95 tracking-widest drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)] animate-char"
-              style={{
-                animationDelay: `${activeSlide.title.length * 0.28 + 0.2}s`,
-              }}
-            >
-              {activeSlide.subtitle}
-            </p>
-          </div>
-        )}
+              <div
+                aria-hidden="true"
+                className={`absolute inset-0 bg-black/40 transition-opacity duration-1000 ease-out pointer-events-none ${
+                  showCaption ? 'opacity-100' : 'opacity-0'
+                }`}
+              />
+
+              {showCaption && (
+                <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 pointer-events-none z-10">
+                  {isHeartSlide && (
+                    <svg
+                      viewBox="0 0 400 320"
+                      className="absolute w-[340px] sm:w-[540px] md:w-[700px] h-auto -rotate-12 opacity-90 drop-shadow-[0_0_15px_rgba(244,63,94,0.85)]"
+                      fill="none"
+                    >
+                      <path
+                        d="M 200 285 C 120 225, 35 165, 35 100 C 35 50, 75 25, 120 25 C 155 25, 185 45, 200 75 C 215 45, 245 25, 280 25 C 325 25, 365 50, 365 100 C 365 165, 280 225, 200 285 Z"
+                        stroke="#fb7185"
+                        strokeWidth="4.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="animate-heart-draw"
+                        style={{
+                          animationDelay: `${slide.title.length * 0.28 + 0.3}s`,
+                        }}
+                      />
+                    </svg>
+                  )}
+
+                  <h1
+                    className="relative z-10 text-3xl sm:text-5xl md:text-6xl font-bold text-white tracking-wider drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]"
+                    style={{ fontFamily: "'Shippori Mincho', serif" }}
+                  >
+                    {slide.title.split('').map((char, charIndex) => (
+                      <span
+                        key={charIndex}
+                        className="animate-char"
+                        style={{ animationDelay: `${charIndex * 0.28}s` }}
+                      >
+                        {char === ' ' ? '\u00A0' : char}
+                      </span>
+                    ))}
+                  </h1>
+
+                  <p
+                    className="relative z-10 mt-4 text-base sm:text-xl md:text-2xl font-bold text-white/95 tracking-widest drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)] animate-char"
+                    style={{
+                      animationDelay: `${slide.title.length * 0.28 + 0.2}s`,
+                    }}
+                  >
+                    {slide.subtitle}
+                  </p>
+                </div>
+              )}
+            </div>
+          );
+        })}
+
+
 
         {/* 左矢印ボタン */}
         <button

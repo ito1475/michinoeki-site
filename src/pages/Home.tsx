@@ -23,6 +23,18 @@ const SLIDE_IMAGES = [
     title: '近くには日本一大きなハート形の渡良瀬遊水地！',
     subtitle: '家族みんなで楽しめるハイブリッド道の駅かぞわたらせ',
   },
+    {
+    url: '/koibito.jpg',
+    alt: '恋人の整地',
+    title: '2人の願いがかなう、幸せが広がる',
+    subtitle: '恋人の聖地がある、道の駅かぞわたらせ',
+  },
+  {
+    url: '/fm.jpg',
+    alt: 'FMわたらせ',
+    title: '地域住民の声を電波に乗せて発信',
+    subtitle: 'FMラジオスタジオがある、道の駅かぞわたらせ',
+  },
 ];
 
 const ATTRACTIONS = [
@@ -117,6 +129,7 @@ const Home = () => {
         {SLIDE_IMAGES.map((slide, index) => {
           const isActive = index === currentSlide;
           const isHeartSlide = index === 2;
+          const isFmSlide = slide.url === '/fm.jpg';
           const showCaption = isActive && isMotionEnded;
 
           return (
@@ -193,6 +206,17 @@ const Home = () => {
                   >
                     {slide.subtitle}
                   </p>
+                  {isFmSlide && (
+                    <img
+                      src="/fm-radio.png"
+                      alt=""
+                      aria-hidden="true"
+                      className="absolute right-4 bottom-4 sm:right-8 sm:bottom-8 w-24 sm:w-36 md:w-44 h-auto invert mix-blend-screen opacity-90 drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)] animate-char"
+                      style={{
+                        animationDelay: `${slide.title.length * 0.28 + 0.6}s`,
+                      }}
+                    />
+                  )}
                 </div>
               )}
             </div>

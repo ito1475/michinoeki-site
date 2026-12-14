@@ -32,7 +32,7 @@ html, body, #root {
 }
 
 .animate-ken-burns {
-  animation: ken-burns 10s ease-out forwards;
+  animation: ken-burns 2s ease-out forwards;
 }
 
 /* 湖の輪郭に沿ってハート線が描かれるアニメーション */

@@ -91,7 +91,7 @@ const Home = () => {
 
     const motionTimer = setTimeout(() => {
       setIsMotionEnded(true);
-    }, 10000);
+    }, 2500);
 
     return () => clearTimeout(motionTimer);
   }, [currentSlide]);
@@ -101,7 +101,7 @@ const Home = () => {
 
     const currentTitleLength = SLIDE_IMAGES[currentSlide].title.length;
     const textDisplayDuration =
-      (currentTitleLength * 0.28 + 0.4 + 1.0 + 4.0) * 1000;
+      (currentTitleLength * 0.28 + 0.4 + 1.0 + 2.0) * 1000;
 
     const nextSlideTimer = setTimeout(() => {
       setCurrentSlide((prev) => (prev + 1) % SLIDE_IMAGES.length);

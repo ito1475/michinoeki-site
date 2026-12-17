@@ -17,9 +17,9 @@
   user-select: none;
 }
 
-/* クリックしたときの「ピョンッと跳ねる」モーション */
+/* クリックしたときの「1回転」モーション（!important で確実に優先させる） */
 .mascot-img.jump {
-  animation: happy-jump 0.5s ease;
+  animation: happy-jump 0.8s ease-in-out !important;
 }
 
 /* 頭上に出る吹き出し */
@@ -56,13 +56,11 @@
   50% { transform: translateY(-20px) scale(1.04, 0.96); }
 }
 
-/* クリック時のジャンプ＆少し傾くアニメーション */
+/* クリック時のジャンプ＆クルッと1回転アニメーション */
 @keyframes happy-jump {
-  0% { transform: translateY(0) scale(1, 1); }
-  30% { transform: translateY(-30px) scale(0.92, 1.08) rotate(-8deg); }
-  60% { transform: translateY(0) scale(1.12, 0.88) rotate(5deg); }
-  80% { transform: translateY(-10px) scale(0.96, 1.04); }
-  100% { transform: translateY(0) scale(1, 1); }
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-50px) rotate(180deg); }
+  100% { transform: translateY(0) rotate(360deg); }
 }
 
 /* 吹き出しがポンッと出るアニメーション */

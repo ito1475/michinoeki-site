@@ -16,31 +16,37 @@ function App() {
   const mascotRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // 初期位置（画面の右下あたり）
     let currentX = window.innerWidth - 150;
     let currentY = window.innerHeight - 150;
-    let targetX = currentX;
-    let targetY = currentY;
+    let mouseX = currentX;
+    let mouseY = currentY;
     let animationFrameId: number;
 
-    // マウスが動いたら目標地点を更新（カーソルの少し斜め後ろを狙う）
+    // マウスの現在位置を記録
     const handleMouseMove = (e: MouseEvent) => {
-      targetX = e.clientX + 35;
-      targetY = e.clientY + 35;
+      mouseX = e.clientX;
+      mouseY = e.clientY;
     };
 
-    // 毎フレーム少しずつカーソルに近づくアニメーション
     const updatePosition = () => {
-      // 0.06 の数値を大きくすると速く、小さくするとゆっくり追いかけてきます
-      const speed = 0.06;
-      const dx = targetX - currentX;
-      const dy = targetY - currentY;
+      // キャラクターの中心あたりを計算
+      const centerX = currentX + 55;
+      const centerY = currentY + 55;
 
-      currentX += dx * speed;
-      currentY += dy * speed;
+      // カーソルとキャラクターの距離を計算
+      const distX = mouseX - centerX;
+      const distY = mouseY - centerY;
+      const distance = Math.hypot(distX, distY);
 
-      // 移動している方向に合わせて少し体を傾ける
-      const tilt = Math.max(-15, Math.min(15, dx * 0.15));
+      let tilt = 0;
+
+      // 距離が 120px より離れているときだけ追いかける（近づいたらピタッと止まる！）
+      if (distance > 120) {
+        const speed = 0.05;
+        currentX += distX * speed;
+        currentY += distY * speed;
+        tilt = Math.max(-15, Math.min(15, distX * 0.1));
+      }
 
       if (mascotRef.current) {
         mascotRef.current.style.transform = `translate(${currentX}px, ${currentY}px) rotate(${tilt}deg)`;
@@ -74,7 +80,7 @@ function App() {
 
     setTimeout(() => {
       setIsJumping(false);
-    }, 500);
+    }, 800);
 
     setTimeout(() => {
       setMessage('');
@@ -97,7 +103,7 @@ function App() {
         </main>
         <Footer />
 
-        {/* 画面中どこまでもカーソルを追いかけるマスコット */}
+        {/* 近づくと止まってクリックできるマスコット */}
         <div
           ref={mascotRef}
           className="mascot-container"

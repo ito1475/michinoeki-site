@@ -184,7 +184,7 @@ const Home = () => {
                   )}
 
                   <h1
-                    className="relative z-10 text-3xl sm:text-5xl md:text-6xl font-bold text-white tracking-wider drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]"
+                    className="relative z-10 text-3xl sm:text-5xl md:text-6xl font-bold text-white/95 tracking-wider drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]"
                     style={{ fontFamily: "'Shippori Mincho', serif" }}
                   >
                     {slide.title.split('').map((char, charIndex) => (
